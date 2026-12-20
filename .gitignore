@@ -1,0 +1,7 @@
+out/
+build/
+.vs/
+x64/
+*.user
+*.suo
+*.slnx
