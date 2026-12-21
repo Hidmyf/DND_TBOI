@@ -21,6 +21,16 @@
 
 using namespace std;
 
+void CenteredText(const char* text)
+{
+    float windowWidth;
+    float textWidth;
+    windowWidth = ImGui::GetWindowSize().x;
+    textWidth = ImGui::CalcTextSize(text).x;
+    ImGui::SetCursorPosX((windowWidth - textWidth) * 0.5f);
+    ImGui::Text("%s", text);
+}
+
 int main() {
     SetConsoleCP(1251);
     SetConsoleOutputCP(1251);
@@ -79,13 +89,43 @@ int main() {
 
     ImGuiIO& io = ImGui::GetIO();
     io.Fonts->Clear();
-    io.Fonts->AddFontFromFileTTF("C:\\Windows\\Fonts\\arial.ttf", 18.0f, nullptr, io.Fonts->GetGlyphRangesCyrillic());
+    io.Fonts->AddFontFromFileTTF("C:\\Windows\\Fonts\\comicbd.ttf", 34.0f, nullptr, io.Fonts->GetGlyphRangesCyrillic());
     if (!ImGui::SFML::UpdateFontTexture())
     {
         cout << "Ошибка обновления текстуры шрифта!" << endl;
     }
 
     sf::Clock clock;
+
+    //переменная для того, чтобы нельзя было свернуть окно
+    ImGuiWindowFlags windowFlags = (ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoTitleBar);
+
+
+    //настройка стилей
+    ImGuiStyle& style = ImGui::GetStyle();
+
+    style.WindowBorderSize = 2.5f;
+    style.WindowRounding = 6.0f;
+
+    //цвет окон и кнопок
+    style.Colors[ImGuiCol_Text] = ImVec4(0.21f, 0.16f, 0.14f, 1.0f);
+    style.Colors[ImGuiCol_WindowBg] = ImVec4(0.91f, 0.90f, 0.89f, 1.0f);
+    style.Colors[ImGuiCol_TitleBg] = ImVec4(0.91f, 0.90f, 0.89f, 1.0f);
+    style.Colors[ImGuiCol_TitleBgActive] = ImVec4(0.91f, 0.90f, 0.89f, 1.0f);
+    style.Colors[ImGuiCol_Button] = ImVec4(0.0f, 0.0f, 0.0f, 0.0f);
+    style.Colors[ImGuiCol_ButtonHovered] = ImVec4(0.20f, 0.16f, 0.15f, 0.15f);
+    style.Colors[ImGuiCol_ButtonActive] = ImVec4(0.76f, 0.14f, 0.14f, 0.45f);
+    style.Colors[ImGuiCol_Border] = ImVec4(0.18f, 0.14f, 0.13f, 1.0f);
+    style.Colors[ImGuiCol_PopupBg] = ImVec4(0.92f, 0.90f, 0.88f, 1.0f);
+    style.Colors[ImGuiCol_FrameBg] = ImVec4(0.83f, 0.80f, 0.78f, 1.0f);
+    style.Colors[ImGuiCol_FrameBgHovered] = ImVec4(0.78f, 0.73f, 0.69f, 1.0f);
+    style.Colors[ImGuiCol_FrameBgActive] = ImVec4(0.78f, 0.73f, 0.69f, 1.0f);
+    style.Colors[ImGuiCol_Header] = ImVec4(0.76f, 0.14f, 0.14f, 0.45f);
+    style.Colors[ImGuiCol_HeaderHovered] = ImVec4(0.76f, 0.14f, 0.14f, 0.70f);
+    style.Colors[ImGuiCol_HeaderActive] = ImVec4(0.76f, 0.14f, 0.14f, 0.70f);
+
+
+
 
     while (window.isOpen() && currentState != GameState::Exit)
     {
@@ -106,27 +146,30 @@ int main() {
 
         ImGui::SFML::Update(window, clock.restart());
 
+        ImGui::SetNextWindowPos(ImGui::GetMainViewport()->GetCenter(), ImGuiCond_Always, ImVec2(0.5f, 0.5f));
+        ImGui::SetNextWindowSize(ImVec2(420.0f, 450.0f), ImGuiCond_FirstUseEver);
+
         switch (currentState)
         {
         case GameState::MainMenu:
         {
-            ImGui::Begin("Главное меню");
-            ImGui::Text("DND_Final");
+            ImGui::Begin("Главное меню", nullptr, windowFlags);
+            CenteredText("The Binding of Isaac");
             ImGui::Separator();
 
-            if (ImGui::Button("Создать персонажа"))
+            if (ImGui::Button("Выбор персонажей", ImVec2(-1.0f, 0.0f)))
             {
                 currentState = GameState::CharacterCreation;
             }
-            if (ImGui::Button("Забег"))
+            if (ImGui::Button("Забег", ImVec2(-1.0f, 0.0f)))
             {
                 currentState = GameState::Story;
             }
-            if (ImGui::Button("Характеристики персонажа"))
+            if (ImGui::Button("Характеристики персонажа", ImVec2(-1.0f, 0.0f)))
             {
                 currentState = GameState::CharacterInfo;
             }
-            if (ImGui::Button("Выход"))
+            if (ImGui::Button("Выход", ImVec2(-1.0f, 0.0f)))
             {
                 currentState = GameState::Exit;
             }
@@ -136,12 +179,12 @@ int main() {
 
         case GameState::CharacterCreation:
         {
-            ImGui::Begin("Выбор персонажа");
-            ImGui::Text("Кто ты?");
+            ImGui::Begin("Выбор персонажа", nullptr, windowFlags);
+            CenteredText("Кто ты?");
             //ImGui::InputText("Имя героя", heroName, IM_ARRAYSIZE(heroName));
             ImGui::Combo("Персонаж", &selectedClassIndex, classes, 17);
 
-            if (ImGui::Button("Создать"))
+            if (ImGui::Button("Выбрать", ImVec2(-1.0f, 0.0f)))
             {
                 auto newHero = CreateCharacter(classValues[selectedClassIndex]);
                 if (newHero)
@@ -152,7 +195,7 @@ int main() {
                 }
             }
 
-            if (ImGui::Button("Главное меню"))
+            if (ImGui::Button("Главное меню", ImVec2(-1.0f, 0.0f)))
             {
                 currentState = GameState::MainMenu;
             }
@@ -163,17 +206,17 @@ int main() {
 
         case GameState::Story:
         {
-            ImGui::Begin("Забег");
+            ImGui::Begin("Забег", nullptr, windowFlags);
             if (player.GetCharacter() == nullptr)
             {
-                ImGui::Text("Сначала нужно выбрать персонажа в главном меню!");
+                ImGui::Text("Сначала нужно выбрать персонажа!");
             }
             else
             {
-                ImGui::Text("Путник поднялся с места, поправил снаряжение и направился к заброшенным руинам...");
+                ImGui::Text("Ты оказался в подвале...");
             }
 
-            if (ImGui::Button("Назад в главное меню"))
+            if (ImGui::Button("Назад в главное меню", ImVec2(-1.0f, 0.0f)))
             {
                 currentState = GameState::MainMenu;
             }
@@ -183,10 +226,10 @@ int main() {
 
         case GameState::CharacterInfo:
         {
-            ImGui::Begin("Характеристики персонажа");
+            ImGui::Begin("Характеристики персонажа", nullptr, windowFlags);
             if (player.GetCharacter() == nullptr)
             {
-                ImGui::Text("Герой еще не создан! Сначала создайте его через меню.");
+                ImGui::Text("Сначала нужно выбрать персонажа!");
             }
             else
             {
@@ -203,7 +246,7 @@ int main() {
                 //}
             }
 
-            if (ImGui::Button("Назад в главное меню"))
+            if (ImGui::Button("Назад в главное меню", ImVec2(-1.0f, 0.0f)))
             {
                 currentState = GameState::MainMenu;
             }
@@ -215,7 +258,7 @@ int main() {
             break;
         }
 
-        window.clear(sf::Color(30, 30, 40));
+        window.clear(sf::Color(186, 173, 165));
         ImGui::SFML::Render(window);
         window.display();
     }
