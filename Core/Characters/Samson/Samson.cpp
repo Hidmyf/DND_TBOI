@@ -1,7 +1,7 @@
 #include "Samson.h"
 
-Samson::Samson(string name) : Isaaс() {
-    tname = "Самсон";
+Samson::Samson() {
+    name = "Самсон";
     isEnemy = false;
 }
 

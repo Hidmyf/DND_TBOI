@@ -1,7 +1,7 @@
 #include "Isaac.h"
 
-Isaac::Isaac(string name) : Isaaс() {
-    tname = "Айзек";
+Isaac::Isaac() {
+    name = "Айзек";
     //this->name = "Isaac";
     isEnemy = false;
     //for (size_t i = 0; i < lvl; i++) LvlUp();
@@ -36,4 +36,3 @@ void Isaac::GetItem()
 //    health += (unsigned int)((1 + lvl * 0.1) + 10);
 //    armor += (unsigned int)((1 + lvl * 0.1) + 5);
 //}
-}

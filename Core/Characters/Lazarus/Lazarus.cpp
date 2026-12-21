@@ -1,7 +1,7 @@
-#include "Lazarus"
+#include "Lazarus.h"
 
-Lazarus::Lazarus(string name) : Lazarus() {
-    tname = "Хранитель";
+Lazarus::Lazarus() {
+    name = "Хранитель";
     isEnemy = false;
 }
 

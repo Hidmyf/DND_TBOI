@@ -1,7 +1,7 @@
-#include "Keeper"
+#include "Keeper.h"
 
-Keeper::Keeper(string name) : Keeper() {
-    tname = "Хранитель";
+Keeper::Keeper() {
+    name = "Хранитель";
     isEnemy = false;
 }
 

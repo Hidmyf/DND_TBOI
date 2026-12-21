@@ -1,7 +1,7 @@
 #include "Bethany.h"
 
-Bethany::Bethany(string name) : Bethany() {
-    tname = "Бетани";
+Bethany::Bethany() {
+    name = "Вифания";
     isEnemy = false;
 }
 

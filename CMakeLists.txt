@@ -101,7 +101,9 @@ add_executable(DND_TBOI
     "Core/Characters/Lost/Lost.cpp"
     "Core/Characters/Lost/Lost.h"
 
- "Core/Characters/Magdalene/YumHeart.h"  "Core/Characters/Cain/PaperClip.h" "Core/Characters/Judas/ BookOfBelial.h" "Core/Items/Item.h" "Core/Items/PassiveItem.h" "Core/Items/Trinket.h" "Core/Items/Consumable.h")
+)
+
+target_include_directories(DND_TBOI PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}")
 
 # Используем стандарт C++17
 target_compile_features(DND_TBOI PRIVATE cxx_std_17)

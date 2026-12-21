@@ -1,7 +1,7 @@
 #include "Lost.h"
 
-Lost::Lost(string name) : Lost() {
-    tname = "Потеряный";
+Lost::Lost() {
+    name = "Потерянный";
     isEnemy = false;
 }
 

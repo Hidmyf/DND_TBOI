@@ -1,7 +1,7 @@
 #include "Magdalene.h"
 
-Magdalene::Magdalene(string name) : Isaaс() {
-    tname = "Магдалина";
+Magdalene::Magdalene() {
+    name = "Магдалина";
     isEnemy = false;
 }
 

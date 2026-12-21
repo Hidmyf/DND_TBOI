@@ -1,7 +1,7 @@
 #include "Azazel.h"
 
-Azazel::Azazel(string name) : Azazel() {
-    tname = "Азазель";
+Azazel::Azazel() {
+    name = "Азазель";
     isEnemy = false;
 }
 

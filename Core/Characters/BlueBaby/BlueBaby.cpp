@@ -1,7 +1,7 @@
 #include "BlueBaby.h"
 
-BlueBaby::BlueBaby(string name) : BlueBaby() {
-    tname = "???";
+BlueBaby::BlueBaby() {
+    name = "???";
     isEnemy = false;
 }
 

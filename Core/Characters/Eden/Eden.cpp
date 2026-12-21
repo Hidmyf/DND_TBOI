@@ -1,7 +1,7 @@
 #include "Eden.h"
 
-Eden::Eden(string name) : Eden() {
-    tname = ""Eden"Эдем";
+Eden::Eden() {
+    name = "Эдем";
     isEnemy = false;
 }
 

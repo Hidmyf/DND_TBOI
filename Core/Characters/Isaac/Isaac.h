@@ -1,7 +1,7 @@
 #pragma once
 #include <vector>
 
-#include "Core/Entities/NPC.h"
+#include "Core/Entities/NPC/NPC.h"
 
 //struct Spell {
 //    string name{ "spell" };

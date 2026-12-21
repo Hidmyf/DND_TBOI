@@ -1,7 +1,7 @@
 #include "Forgotten.h"
 
-Forgotten::Forgotten(string name) : Forgotten() {
-    tname = "Забытый";
+Forgotten::Forgotten() {
+    name = "Забытый";
     isEnemy = false;
 }
 

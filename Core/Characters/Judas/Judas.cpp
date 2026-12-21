@@ -1,7 +1,7 @@
 #include "Judas.h"
 
-Judas::Judas(string name) : Judas() {
-    tname = "Иуда";
+Judas::Judas() {
+    name = "Иуда";
     isEnemy = false;
 }
 

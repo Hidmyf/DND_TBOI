@@ -1,7 +1,7 @@
 #pragma once
 #include <vector>
 
-#include "Core/Entities/NPC.h"
+#include "Core/Entities/NPC/NPC.h"
 
 class Forgotten : public NPC {
 public:
@@ -11,4 +11,4 @@ public:
     void GetItem();
 
     ~Forgotten() override = default;
-};#pragma once
+};

@@ -1,7 +1,7 @@
 #include "Lilith.h"
 
-Lilith::Lilith(string name) : Lilith() {
-    tname = "Лилит";
+Lilith::Lilith() {
+    name = "Лилит";
     isEnemy = false;
 }
 

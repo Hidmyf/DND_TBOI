@@ -1,7 +1,7 @@
 #include "Apollyon.h"
 
-Apollyon::Apollyon(string name) : Apollyon() {
-    tname = "Аполлион";
+Apollyon::Apollyon() {
+    name = "Аполлион";
     isEnemy = false;
 }
 

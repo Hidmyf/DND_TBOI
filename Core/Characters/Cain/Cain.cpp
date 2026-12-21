@@ -1,7 +1,7 @@
 #include "Cain.h"
 
-Cain::Cain(string name) : Cain() {
-    tname = "Каин";
+Cain::Cain() {
+    name = "Каин";
     isEnemy = false;
 }
 

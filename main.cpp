@@ -4,35 +4,20 @@
 #include <string>
 #include <windows.h>
 
-//Персонажи
-#include "Core/Characters/Apollyon.h"
-#include "Core/Characters/Azazel.h"
-#include "Core/Characters/Bethany.h"
-#include "Core/Characters/BlueBaby.h"
-#include "Core/Characters/Cain.h"
-#include "Core/Characters/Eden.h"
-#include "Core/Characters/Eve.h"
-#include "Core/Characters/Isaac.h"
-#include "Core/Characters/JacobEsau.h"
-#include "Core/Characters/Judas.h"
-#include "Core/Characters/Keeper.h"
-#include "Core/Characters/Lazarus.h"
-#include "Core/Characters/Lilith.h"
-#include "Core/Characters/Magdalene.h"
-#include "Core/Characters/Samson.h"
-#include "Core/Characters/Forgotten.h"
-#include "Core/Characters/TheLost.h"
+#include "Core/CharacterFactory/CharacterFactory.h"
 
 //Сущности
-#include "Core/Entities/Player.h"
-#include "Core/Entities/NPC.h"
-#include "Core/Entities/Evil.h"
+#include "Core/Entities/Player/Player.h"
+#include "Core/Entities/NPC/NPC.h"
+#include "Core/Entities/Enemy/Enemy.h"
 #include "Core/Entities/Playerclass.h"
 
 //Библиотеки
 #include <SFML/Graphics.hpp>
 #include <imgui.h>
 #include <imgui-SFML.h>
+
+#include "Core/GameState.h"
 
 using namespace std;
 
@@ -43,14 +28,48 @@ int main() {
     Player player;
     GameState currentState = GameState::MainMenu;
 
-    char heroName[64] = "Путник";
+    //char heroName[64] = "Путник";
     int selectedClassIndex = 0;
-    const char* classes[] = { "Воин", "Волшебник", "Паладин" };
-    const PlayerClass classValues[] = {
-        PlayerClass::warrior, PlayerClass::wizard, PlayerClass::paladin
-    };
+    const char* classes[] = {
+        "Айзек",
+        "Магдалина",
+        "Каин",
+        "Иуда",
+        "???",
+        "Ева",
+        "Самсон",
+        "Лазарь",
+        "Азазерь",
+        "Эдем",
+        "Потерянный",
+        "Лилит",
+        "Хранитель",
+        "Аполлион",
+        "Забытый",
+        "Вифания",
+        "Иаков и Исав" };
 
-    sf::RenderWindow window(sf::VideoMode({ 1000, 700 }), "DND_Final");
+    const PlayerClass classValues[] = {
+        PlayerClass::isaac,
+        PlayerClass::magdalene,
+        PlayerClass::cain,
+        PlayerClass::judas,
+        PlayerClass::blue_baby,
+        PlayerClass::eve,
+        PlayerClass::samson,
+        PlayerClass::azazel,
+        PlayerClass::lazarus,
+        PlayerClass::eden,
+        PlayerClass::lost,
+        PlayerClass::lilith,
+        PlayerClass::keeper,
+        PlayerClass::apollyon,
+        PlayerClass::forgotten,
+        PlayerClass::bethany,
+        PlayerClass::jacob_esau
+        };
+
+    sf::RenderWindow window(sf::VideoMode({ 1000, 700 }), "DND_TBOI");
     window.setFramerateLimit(60);
 
     if (!ImGui::SFML::Init(window))
@@ -99,7 +118,7 @@ int main() {
             {
                 currentState = GameState::CharacterCreation;
             }
-            if (ImGui::Button("Сюжет"))
+            if (ImGui::Button("Забег"))
             {
                 currentState = GameState::Story;
             }
@@ -117,23 +136,23 @@ int main() {
 
         case GameState::CharacterCreation:
         {
-            ImGui::Begin("Создание героя");
-            ImGui::Text("Присядь путник у костра и расскажи, кто ты:");
-            ImGui::InputText("Имя героя", heroName, IM_ARRAYSIZE(heroName));
-            ImGui::Combo("Класс", &selectedClassIndex, classes, 3);
+            ImGui::Begin("Выбор персонажа");
+            ImGui::Text("Кто ты?");
+            //ImGui::InputText("Имя героя", heroName, IM_ARRAYSIZE(heroName));
+            ImGui::Combo("Персонаж", &selectedClassIndex, classes, 17);
 
             if (ImGui::Button("Создать"))
             {
                 auto newHero = CreateCharacter(classValues[selectedClassIndex]);
                 if (newHero)
                 {
-                    newHero->SetName(heroName);
+                    //newHero->SetName(heroName);
                     player.Create(std::move(newHero));
                     currentState = GameState::MainMenu;
                 }
             }
 
-            if (ImGui::Button("Назад в главное меню"))
+            if (ImGui::Button("Главное меню"))
             {
                 currentState = GameState::MainMenu;
             }
@@ -144,10 +163,10 @@ int main() {
 
         case GameState::Story:
         {
-            ImGui::Begin("Сюжет");
+            ImGui::Begin("Забег");
             if (player.GetCharacter() == nullptr)
             {
-                ImGui::Text("Сначала нужно создать героя в главном меню!");
+                ImGui::Text("Сначала нужно выбрать персонажа в главном меню!");
             }
             else
             {
@@ -171,12 +190,17 @@ int main() {
             }
             else
             {
-                ImGui::Text("Здоровье: %.2f", player.GetCharacter()->GetHealth());
+                ImGui::Text("Здоровье: %.1f", player.GetCharacter()->GetHealth());
+                ImGui::Text("Скорость: %.2f", player.GetCharacter()->GetSpeed());
+                ImGui::Text("Скорострельность: %.2f", player.GetCharacter()->GetTears());
                 ImGui::Text("Урон: %.2f", player.GetCharacter()->GetDamage());
-                if (ImGui::Button("Повысить уровень"))
-                {
-                    player.GetCharacter()->LvlUp();
-                }
+                ImGui::Text("Дальность: %.2f", player.GetCharacter()->GetRange());
+                ImGui::Text("Скорость слезы: %.2f", player.GetCharacter()->GetShotSpeed());
+                ImGui::Text("Удача: %.2f", player.GetCharacter()->GetLuck());
+                //if (ImGui::Button("Повысить уровень"))
+                //{
+                //    player.GetCharacter()->LvlUp();
+                //}
             }
 
             if (ImGui::Button("Назад в главное меню"))
@@ -198,7 +222,7 @@ int main() {
 
     ImGui::SFML::Shutdown();
 
-    /*
+    //*
     //Player player;
     //cout << "Присядь путник у костра и расскажи, кто ты: " << endl;
     //cout << "\t1 - воин\n\t2 - волшебник\n\t3 - паладин" << endl;

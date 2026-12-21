@@ -1,14 +1,14 @@
 #pragma once
 #include <vector>
 
-#include "Core/Entities/NPC.h"
+#include "Core/Entities/NPC/NPC.h"
 
-class Apollyon : public NPC {
+class Eden : public NPC {
 public:
-    Apollyon();
+    Eden();
 
     void GetInfo() override;
     void GetItem();
 
-    ~Apollyon() override = default;
-};#pragma once
+    ~Eden() override = default;
+};

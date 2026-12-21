@@ -1,7 +1,7 @@
 #include "JacobEsau.h"
 
-JacobEsau::JacobEsau(string name) : JacobEsau() {
-    tname = "Иаков и Исав";
+JacobEsau::JacobEsau() {
+    name = "Иаков и Исав";
     isEnemy = false;
 }
 

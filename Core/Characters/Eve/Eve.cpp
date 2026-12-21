@@ -1,7 +1,7 @@
 #include "Eve.h"
 
-Eve::Eve(string name) : Eve() {
-    tname = "Ева";
+Eve::Eve() {
+    name = "Ева";
     isEnemy = false;
 }
 
