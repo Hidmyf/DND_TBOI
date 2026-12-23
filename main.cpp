@@ -28,7 +28,7 @@ void CenteredText(const char* text)
     windowWidth = ImGui::GetWindowSize().x;
     textWidth = ImGui::CalcTextSize(text).x;
     ImGui::SetCursorPosX((windowWidth - textWidth) * 0.5f);
-    ImGui::Text("%s", text);
+    ImGui::Text(text);
 }
 
 int main() {
@@ -45,38 +45,19 @@ int main() {
         "Магдалина",
         "Каин",
         "Иуда",
-        "???",
         "Ева",
         "Самсон",
-        "Лазарь",
-        "Азазерь",
-        "Эдем",
-        "Потерянный",
-        "Лилит",
-        "Хранитель",
-        "Аполлион",
-        "Забытый",
-        "Вифания",
-        "Иаков и Исав" };
+        "Эдем"
+    };
 
     const PlayerClass classValues[] = {
         PlayerClass::isaac,
         PlayerClass::magdalene,
         PlayerClass::cain,
         PlayerClass::judas,
-        PlayerClass::blue_baby,
         PlayerClass::eve,
         PlayerClass::samson,
-        PlayerClass::azazel,
-        PlayerClass::lazarus,
         PlayerClass::eden,
-        PlayerClass::lost,
-        PlayerClass::lilith,
-        PlayerClass::keeper,
-        PlayerClass::apollyon,
-        PlayerClass::forgotten,
-        PlayerClass::bethany,
-        PlayerClass::jacob_esau
         };
 
     sf::RenderWindow window(sf::VideoMode({ 1000, 700 }), "DND_TBOI");
@@ -103,9 +84,6 @@ int main() {
 
     //настройка стилей
     ImGuiStyle& style = ImGui::GetStyle();
-
-    style.WindowBorderSize = 2.5f;
-    style.WindowRounding = 6.0f;
 
     //цвет окон и кнопок
     style.Colors[ImGuiCol_Text] = ImVec4(0.21f, 0.16f, 0.14f, 1.0f);
@@ -182,7 +160,7 @@ int main() {
             ImGui::Begin("Выбор персонажа", nullptr, windowFlags);
             CenteredText("Кто ты?");
             //ImGui::InputText("Имя героя", heroName, IM_ARRAYSIZE(heroName));
-            ImGui::Combo("Персонаж", &selectedClassIndex, classes, 17);
+            ImGui::Combo("Персонаж", &selectedClassIndex, classes, 7);
 
             if (ImGui::Button("Выбрать", ImVec2(-1.0f, 0.0f)))
             {

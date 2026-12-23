@@ -42,15 +42,15 @@ public:
 
     void SetHealth(float health) { this->health = health; }
 
-    string GetName() { return name; }
-    void SetName(string name) { this->name = name; }
+    //string GetName() { return name; }
+    //void SetName(string name) { this->name = name; }
 
     virtual void GetInfo();
-    virtual void Create() {}
-    //
+    //virtual void Create() {}
     //void LvlUp();
+
     //virtual void Relaculate();
-    //
+    
     virtual ~NPC() {
         cout << name << " Дорогой дневник, сегодня я умер." << endl;
     }

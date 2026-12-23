@@ -11,3 +11,7 @@ void NPC::GetInfo() {
         "\nСкорость: " << speed <<
         "\nУдача: " << luck << endl;
 }
+
+//void Relaculate() {
+//    
+//}
