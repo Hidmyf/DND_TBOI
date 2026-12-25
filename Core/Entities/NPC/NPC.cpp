@@ -1,5 +1,7 @@
 #include "NPC.h"
 
+using namespace std;
+
 void NPC::GetInfo() {
     cout <<
         "Имя: " << name <<
@@ -12,6 +14,4 @@ void NPC::GetInfo() {
         "\nУдача: " << luck << endl;
 }
 
-//void Relaculate() {
-//    
-//}
+void  NPC::Recalculate() {};

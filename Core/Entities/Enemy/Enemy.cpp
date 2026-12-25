@@ -1,5 +1,7 @@
 #include "Enemy.h"
 
+using namespace std;
+
 Enemy::Enemy() {
     name = "Злодей"; health = 10; damage = 5;
 }

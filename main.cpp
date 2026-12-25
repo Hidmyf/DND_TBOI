@@ -4,7 +4,7 @@
 #include <string>
 #include <windows.h>
 
-#include "Core/CharacterFactory/CharacterFactory.h"
+#include "Core/Characters/CharacterFactory/CharacterFactory.h"
 
 //Сущности
 #include "Core/Entities/Player/Player.h"
@@ -32,8 +32,8 @@ void CenteredText(const char* text)
 }
 
 int main() {
-    SetConsoleCP(1251);
-    SetConsoleOutputCP(1251);
+    SetConsoleCP(CP_UTF8);
+    SetConsoleOutputCP(CP_UTF8);
 
     Player player;
     GameState currentState = GameState::MainMenu;

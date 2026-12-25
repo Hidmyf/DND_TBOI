@@ -1,13 +1,13 @@
 #include "CharacterFactory.h"
 
 
-#include "../Characters/Cain/Cain.h"
-#include "../Characters/Eden/Eden.h"
-#include "../Characters/Eve/Eve.h"
-#include "../Characters/Isaac/Isaac.h"
-#include "../Characters/Judas/Judas.h"
-#include "../Characters/Magdalene/Magdalene.h"
-#include "../Characters/Samson/Samson.h"
+#include "Core/Characters/Cain/Cain.h"
+#include "Core/Characters/Eden/Eden.h"
+#include "Core/Characters/Eve/Eve.h"
+#include "Core/Characters/Isaac/Isaac.h"
+#include "Core/Characters/Judas/Judas.h"
+#include "Core/Characters/Magdalene/Magdalene.h"
+#include "Core/Characters/Samson/Samson.h"
 
 std::unique_ptr<NPC> CreateCharacter(PlayerClass type)
 {

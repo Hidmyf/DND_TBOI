@@ -2,15 +2,13 @@
 #include <string>
 #include <iostream>
 
-using namespace std;
-
 class NPC {
+    friend class Player;
 protected:
-	string name{ "npc" };
+	std::string name{ "npc" };
     float health{ 3.0f };
 
     float speed{ 1.00f };
-    float speed_multiplier{ 1.00f };
 
     float tears{ 2.73f };
     float tears_multiplier{ 1.00f };
@@ -49,9 +47,9 @@ public:
     //virtual void Create() {}
     //void LvlUp();
 
-    //virtual void Relaculate();
+    virtual void Recalculate();
     
     virtual ~NPC() {
-        cout << name << " Дорогой дневник, сегодня я умер." << endl;
+        std::cout << name << " Дорогой дневник, сегодня я умер." << std::endl;
     }
 };

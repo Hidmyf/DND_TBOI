@@ -52,8 +52,6 @@ add_executable(DND_TBOI
     "main.cpp"
 
     # Core
-    "Core/CharacterFactory/CharacterFactory.cpp"
-    "Core/CharacterFactory/CharacterFactory.h"
     "Core/GameState.h"
 
     # Entities
@@ -66,6 +64,8 @@ add_executable(DND_TBOI
     "Core/Entities/Playerclass.h"
 
     # Characters
+    "Core/Characters/CharacterFactory/CharacterFactory.cpp"
+    "Core/Characters/CharacterFactory/CharacterFactory.h"
     "Core/Characters/Cain/Cain.cpp"
     "Core/Characters/Cain/Cain.h"
     "Core/Characters/Eden/Eden.cpp"
@@ -81,7 +81,11 @@ add_executable(DND_TBOI
     "Core/Characters/Samson/Samson.cpp"
     "Core/Characters/Samson/Samson.h"
 
-)
+    #Items
+    "Core/Items/Item.h"
+    "Core/Items/ItemFactory.h"
+    "Core/Items/ItemID.h"
+    "Core/Items/ItemFactory.cpp")
 
 target_include_directories(DND_TBOI PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}")
 
